@@ -25,7 +25,7 @@ No sign-in. No sign-up. No cloud lock-in.
 ## 📸 Screenshots
 
 ### Document Workspace
-Clean glassmorphism UI with drag-and-drop multi-file upload, multi-signal format detection, conversion modes, and split Markdown editor + live preview.
+Modern dark-mode workspace featuring drag-and-drop batch uploads, automatic format detection, configurable conversion modes, and a side-by-side Markdown editor with live preview.
 
 ![MarkStruct AI Document Workspace](docs/screenshots/workspace-landing.png)
 
