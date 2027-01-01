@@ -22,6 +22,10 @@ No sign-in. No sign-up. No cloud lock-in.
 
 ---
 
+## 🎬 Demo
+
+![MarkStruct AI Demo](docs/screenshots/demo.gif)
+
 ## 📸 Screenshots
 
 ### Document Workspace
