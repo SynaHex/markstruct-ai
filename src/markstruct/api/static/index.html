@@ -1,0 +1,289 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>MarkStruct AI · From Any Format to Structured Markdown</title>
+  <link rel="icon" type="image/png" href="/static/favicon.png">
+  <script src="https://unpkg.com/lucide@latest"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,400;14..32,500;14..32,600;14..32,700&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/static/styles.css">
+</head>
+<body>
+<div class="app" id="app">
+  <div class="sidebar-backdrop" id="sidebarBackdrop" aria-hidden="true"></div>
+  <!-- ===== SIDEBAR ===== -->
+  <aside class="sidebar" id="sidebar">
+    <div class="sidebar-header">
+      <div class="sidebar-logo"><img src="/static/logo.png" alt="MarkStruct AI logo" /></div>
+      <div class="sidebar-brand">
+        <strong>MarkStruct AI</strong>
+        <span id="appVersion">v0.1.0</span>
+      </div>
+    </div>
+    <nav class="sidebar-nav">
+      <a class="nav-item active" data-view="converter"><i data-lucide="file-input"></i><span>Converter</span></a>
+      <a class="nav-item" data-view="batch"><i data-lucide="layers"></i><span>Batch Queue</span></a>
+    </nav>
+    <div class="sidebar-footer">
+      <div class="status-badge" id="backendStatus">
+        <span class="dot"></span>
+        <span id="backendStatusText">Connecting…</span>
+      </div>
+      <span class="footer-note">Local-first · No sign-in required</span>
+    </div>
+  </aside>
+
+  <!-- ===== TOP BAR ===== -->
+  <header class="topbar">
+    <div class="topbar-left">
+      <button class="sidebar-toggle" id="sidebarToggle" aria-label="Toggle sidebar">
+        <i data-lucide="menu"></i>
+      </button>
+      <div class="title-stack">
+        <span class="workspace-title" id="workspaceTitle">Document Workspace</span>
+        <span class="workspace-subtitle">Any format → validated Markdown</span>
+      </div>
+      <span class="processing-badge" id="processingBadge">
+        <i data-lucide="cpu" style="width:12px;height:12px;"></i>
+        Local processing
+      </span>
+    </div>
+    <div class="topbar-right">
+      <button class="icon-btn" id="themeToggle" aria-label="Toggle theme" title="Toggle light/dark theme">
+        <i data-lucide="moon" id="themeIcon"></i>
+      </button>
+      <a class="icon-btn" href="/docs" target="_blank" rel="noopener" aria-label="API Documentation" title="OpenAPI Docs">
+        <i data-lucide="book-open"></i>
+      </a>
+    </div>
+  </header>
+
+  <!-- ===== MAIN WORKSPACE ===== -->
+  <main class="main" id="main">
+    <!-- Upload + Detection -->
+    <section class="glass-panel" id="section-converter">
+      <div class="section-header">
+        <h2><i data-lucide="upload-cloud"></i> Upload &amp; Detection</h2>
+        <span class="badge" id="formatsBadge">Multi-format</span>
+      </div>
+      <input type="file" id="fileInput" multiple hidden>
+      <div class="upload-area" id="uploadArea" role="button" tabindex="0">
+        <i data-lucide="file-up" class="upload-icon"></i>
+        <h3>Drop files here or click to browse</h3>
+        <p>PDF, DOCX, PPTX, XLSX, CSV, JSON, YAML, XML, TOML, HTML, source code, Markdown · Max 50 MB</p>
+        <div class="upload-actions">
+          <button type="button" class="btn btn-primary" id="browseBtn"><i data-lucide="folder-open"></i> Browse files</button>
+          <button type="button" class="btn" id="sampleBtn"><i data-lucide="book-open"></i> Load sample</button>
+        </div>
+      </div>
+
+      <div id="fileDetails" class="hidden" style="margin-top:1rem;">
+        <div class="file-details-grid">
+          <div class="detail-item">
+            <span class="detail-label">File name</span>
+            <span class="detail-value" id="fileName">—</span>
+          </div>
+          <div class="detail-item">
+            <span class="detail-label">Size</span>
+            <span class="detail-value" id="fileSize">—</span>
+          </div>
+          <div class="detail-item">
+            <span class="detail-label">Detected format</span>
+            <span class="detail-value" id="fileFormat">—</span>
+          </div>
+          <div class="detail-item">
+            <span class="detail-label">Detection confidence</span>
+            <span class="detail-value" id="fileConfidence">—</span>
+          </div>
+          <div class="detail-item">
+            <span class="detail-label">Classification</span>
+            <span class="detail-value" id="fileClassification">—</span>
+          </div>
+          <div class="detail-item">
+            <span class="detail-label">Extension check</span>
+            <span class="detail-value" id="fileExtensionCheck">—</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Conversion Configuration -->
+    <section class="glass-panel" id="section-profiles">
+      <div class="section-header">
+        <h2><i data-lucide="sliders"></i> Conversion Configuration</h2>
+        <span class="badge" id="profileBadge">GitHub Flavored Markdown</span>
+      </div>
+      <div class="config-grid">
+        <div class="config-field">
+          <label>Conversion mode</label>
+          <div class="segmented-control" id="modeControl">
+            <button type="button" data-mode="preserve" class="active">Preserve</button>
+            <button type="button" data-mode="smart">Smart</button>
+            <button type="button" data-mode="ai_enhanced">AI Enhanced</button>
+          </div>
+        </div>
+        <div class="config-field">
+          <label for="profileSelect">Output profile</label>
+          <select id="profileSelect">
+            <option value="commonmark">CommonMark</option>
+            <option value="gfm" selected>GitHub Flavored Markdown</option>
+            <option value="obsidian">Obsidian Markdown</option>
+            <option value="ai_rag">AI &amp; RAG-Ready Markdown</option>
+            <option value="technical">Technical Documentation</option>
+            <option value="research">Research Documentation</option>
+            <option value="business">Business Documentation</option>
+            <option value="custom">Custom Template</option>
+          </select>
+        </div>
+        <div class="config-field">
+          <label for="formatOverride">Manual format override</label>
+          <select id="formatOverride">
+            <option value="">Auto-detect</option>
+          </select>
+        </div>
+        <div class="config-field" style="justify-content:flex-end;">
+          <label>Options</label>
+          <div style="display:flex; flex-direction:column; gap:0.35rem;">
+            <label class="checkbox-row"><input type="checkbox" id="frontMatterToggle" checked> YAML front matter</label>
+            <label class="checkbox-row"><input type="checkbox" id="autoConvertToggle" checked> Auto-reconvert on change</label>
+          </div>
+        </div>
+      </div>
+      <div class="config-field hidden" id="customTemplateGroup" style="margin-top:0.85rem;">
+        <label for="customTemplate">Custom template</label>
+        <textarea id="customTemplate" class="yaml-textarea" rows="4">{{front_matter}}
+
+# {{title}}
+
+{{toc}}
+
+{{body}}</textarea>
+      </div>
+      <div style="margin-top:1rem; display:flex; gap:0.5rem; flex-wrap:wrap; align-items:center;">
+        <button type="button" class="btn btn-primary" id="convertBtn"><i data-lucide="zap"></i> Convert to Markdown</button>
+        <button type="button" class="btn" id="resetBtn"><i data-lucide="rotate-ccw"></i> Reset</button>
+        <span id="convertTime" style="font-size:0.75rem;color:var(--text-muted);margin-left:auto;"></span>
+      </div>
+    </section>
+
+    <!-- Markdown Editor & Preview (Split) -->
+    <section class="glass-panel">
+      <div class="section-header">
+        <h2><i data-lucide="code"></i> Markdown Editor &amp; Preview</h2>
+        <div class="tab-group" id="viewTabs">
+          <button type="button" data-view="split" class="active">Split</button>
+          <button type="button" data-view="source">Source</button>
+          <button type="button" data-view="preview">Preview</button>
+        </div>
+      </div>
+      <div class="workspace-split" id="workspaceSplit">
+        <div class="editor-pane" id="editorPane">
+          <div class="pane-header">
+            <span>Markdown source</span>
+            <span id="wordCount" style="font-weight:400;text-transform:none;">0 words · 0 chars</span>
+          </div>
+          <textarea class="pane-body" id="markdownEditor" spellcheck="false" aria-label="Markdown source editor" placeholder="Converted Markdown will appear here…"></textarea>
+        </div>
+        <div class="preview-pane" id="previewPane">
+          <div class="pane-header">
+            <span>Live preview</span>
+            <span style="font-weight:400;text-transform:none;font-size:0.7rem;">GFM · XSS-safe</span>
+          </div>
+          <div class="pane-body" id="markdownPreview"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Export Bar -->
+    <div class="export-bar">
+      <span style="font-size:0.75rem;font-weight:600;color:var(--text-secondary);">Export:</span>
+      <button type="button" class="btn btn-primary btn-sm" id="exportMd" disabled><i data-lucide="file-text"></i> Download .md</button>
+      <button type="button" class="btn btn-sm" id="exportJson" disabled><i data-lucide="file-json"></i> Report .json</button>
+      <button type="button" class="btn btn-sm" id="exportZip" disabled><i data-lucide="archive"></i> Download .zip</button>
+      <button type="button" class="btn btn-sm" id="copyMarkdown" disabled><i data-lucide="clipboard"></i> Copy Markdown</button>
+    </div>
+
+    <!-- YAML Metadata Inspector -->
+    <section class="glass-panel yaml-panel" id="yamlPanel">
+      <div class="section-header">
+        <h2><i data-lucide="file-json"></i> YAML Metadata Inspector</h2>
+        <div style="display:flex;gap:0.5rem;align-items:center;">
+          <button type="button" class="btn btn-sm hidden" id="applyMetaBtn"><i data-lucide="check"></i> Apply changes</button>
+          <div class="tab-group" id="yamlTabs">
+            <button type="button" data-yaml="structured" class="active">Structured</button>
+            <button type="button" data-yaml="raw">Raw YAML</button>
+          </div>
+        </div>
+      </div>
+      <div id="yamlStructured" class="yaml-fields">
+        <p style="font-size:0.8rem;color:var(--text-muted);">Convert a file to inspect and edit extracted YAML metadata fields and provenance.</p>
+      </div>
+      <div id="yamlRaw" style="display:none;">
+        <textarea id="yamlRawEditor" class="yaml-textarea" readonly placeholder="---&#10;# YAML front matter appears here&#10;---"></textarea>
+      </div>
+    </section>
+
+    <!-- Quality Dashboard -->
+    <section class="glass-panel">
+      <div class="section-header">
+        <h2><i data-lucide="shield-check"></i> Conversion Quality Dashboard</h2>
+        <span class="badge">10 deterministic checks</span>
+      </div>
+      <div id="warningsContainer"></div>
+      <div class="quality-grid">
+        <div class="score-wrap">
+          <div class="score-ring">
+            <svg width="120" height="120" viewBox="0 0 120 120">
+              <circle cx="60" cy="60" r="52" fill="none" stroke="var(--border-glass-strong)" stroke-width="8"/>
+              <circle cx="60" cy="60" r="52" fill="none" stroke="var(--accent-primary)" stroke-width="8"
+                      stroke-linecap="round" stroke-dasharray="326.73" stroke-dashoffset="326.73" id="scoreArc"/>
+            </svg>
+            <span class="score-value" id="qualityScore">—</span>
+          </div>
+          <span class="score-label">Quality score</span>
+        </div>
+        <div class="check-list" id="checkList">
+          <p style="font-size:0.8rem;color:var(--text-muted);">Run a conversion to view all 10 deterministic quality checks.</p>
+        </div>
+      </div>
+      <p style="font-size:0.7rem;color:var(--text-muted);margin-top:0.75rem;">
+        Quality score is a transparent weighted validation metric, not an AI-generated estimate.
+      </p>
+    </section>
+
+    <!-- Sample Documents -->
+    <section class="glass-panel" id="section-samples">
+      <div class="section-header">
+        <h2><i data-lucide="book-open"></i> Sample Documents</h2>
+        <span class="badge">One-click test</span>
+      </div>
+      <div class="sample-chips" id="sampleChips">
+        <span style="font-size:0.8rem;color:var(--text-muted);">Loading samples…</span>
+      </div>
+    </section>
+
+    <!-- Batch Conversion -->
+    <section class="glass-panel" id="section-batch">
+      <div class="section-header">
+        <h2><i data-lucide="layers"></i> Batch Queue</h2>
+        <span class="badge" id="batchCountBadge">0 files</span>
+      </div>
+      <div id="batchQueue" class="batch-queue">
+        <p style="font-size:0.8rem;color:var(--text-muted);">Upload multiple files to convert and inspect them here.</p>
+      </div>
+      <div style="margin-top:0.75rem;display:flex;gap:0.5rem;">
+        <button type="button" class="btn btn-primary btn-sm" id="batchDownloadZip" disabled><i data-lucide="archive"></i> Download all as ZIP</button>
+        <button type="button" class="btn btn-sm" id="batchClear" disabled><i data-lucide="trash-2"></i> Clear queue</button>
+      </div>
+    </section>
+
+  </main>
+</div>
+
+<div class="toast-container" id="toastContainer"></div>
+<script src="/static/app.js"></script>
+</body>
+</html>

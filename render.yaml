@@ -1,0 +1,13 @@
+services:
+  - type: web
+    name: markstruct-ai
+    runtime: docker
+    plan: free
+    healthCheckPath: /health
+    envVars:
+      - key: MARKSTRUCT_ENV
+        value: production
+      - key: MARKSTRUCT_MAX_FILE_SIZE_MB
+        value: "25"
+      - key: MARKSTRUCT_AI_ENABLED
+        value: "false"

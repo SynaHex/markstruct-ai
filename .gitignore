@@ -1,0 +1,38 @@
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+*.egg-info/
+dist/
+build/
+.venv/
+venv/
+env/
+
+# Environment & secrets
+.env
+.env.local
+*.key
+*.pem
+
+# Testing & tooling
+.pytest_cache/
+.coverage
+htmlcov/
+.mypy_cache/
+.ruff_cache/
+
+# Local runtime artifacts
+temp/
+tmp/
+uploads/
+outputs/
+*.log
+.markstruct_history.db
+
+# IDE / OS
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db

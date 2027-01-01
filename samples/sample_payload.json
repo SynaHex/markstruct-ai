@@ -1,0 +1,5 @@
+[
+  {"id": 1, "component": "detector", "status": "ready"},
+  {"id": 2, "component": "formatter", "status": "ready"},
+  {"id": 3, "component": "validator", "status": "ready"}
+]
