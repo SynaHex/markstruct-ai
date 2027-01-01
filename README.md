@@ -9,7 +9,8 @@
 [![Live Demo](https://img.shields.io/badge/Live%20Demo-markstruct--ai.onrender.com-22c55e?logo=render&logoColor=white)](https://markstruct-ai.onrender.com)
 [![Python 3.12+](https://img.shields.io/badge/Python-3.12%2B-3776AB?logo=python&logoColor=white)](https://www.python.org/)
 [![FastAPI](https://img.shields.io/badge/FastAPI-009688?logo=fastapi&logoColor=white)](https://fastapi.tiangolo.com/)
-[![Tests](https://img.shields.io/badge/tests-28%20passing-22c55e)](#-verification--testing)
+[![CI](https://github.com/SynaHex/markstruct-ai/actions/workflows/ci.yml/badge.svg)](https://github.com/SynaHex/markstruct-ai/actions/workflows/ci.yml)
+[![Tests](https://img.shields.io/badge/tests-29%20passing-22c55e)](#-verification--testing)
 [![Zero AI Required](https://img.shields.io/badge/AI-Optional%20%2F%20Local--First-6366f1)](#-security--privacy)
 [![License: MIT](https://img.shields.io/badge/License-MIT-0ea5e9)](pyproject.toml)
 
@@ -125,6 +126,14 @@ uvicorn markstruct.api.app:app --app-dir src --host 127.0.0.1 --port 8000
 - **Web Workspace:** `http://127.0.0.1:8000`
 - **Interactive OpenAPI Docs:** `http://127.0.0.1:8000/docs`
 
+### CLI Usage
+
+```bash
+markstruct convert samples/sample_report.md -o out.md --mode smart
+markstruct detect samples/sample_payload.json
+markstruct formats
+```
+
 ---
 
 ## 🔌 REST API
@@ -169,7 +178,7 @@ See [docs/API.md](docs/API.md) for `curl` examples and error codes.
 .\.venv\Scripts\python.exe -m pytest tests/ -v
 ```
 
-Latest verified run: **`28 passed, 1 warning`** across Phases 02–09 (architecture, detection, extraction, classification, YAML/formatting, validation, API/Web UI, AI guardrails, security, and performance). The single warning is an upstream Starlette `TestClient` notice regarding `httpx` vs `httpx2`.
+Latest verified run: **`29 passed, 1 warning`** across Phases 02–10 (architecture, detection, extraction, classification, YAML/formatting, validation, API/Web UI, AI guardrails, security/performance, and CLI). The single warning is an upstream Starlette `TestClient` notice regarding `httpx` vs `httpx2`.
 
 ---
 

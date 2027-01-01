@@ -57,6 +57,9 @@ dev = [
     "mypy>=1.10,<2.0",
 ]
 
+[project.scripts]
+markstruct = "markstruct.cli:main"
+
 [tool.setuptools]
 include-package-data = true
 
