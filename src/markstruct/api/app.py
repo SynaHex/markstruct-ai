@@ -95,7 +95,9 @@ def create_app(settings: AppSettings | None = None) -> FastAPI:
     def list_formats() -> list[str]:
         return pipeline.extractor_registry.list_supported_formats()
 
-    samples_dir = Path(__file__).resolve().parents[3] / "samples"
+    repo_samples = Path(__file__).resolve().parents[3] / "samples"
+    cwd_samples = Path.cwd() / "samples"
+    samples_dir = repo_samples if repo_samples.is_dir() else cwd_samples
 
     @app.get("/samples", response_model=list[str])
     def list_samples() -> list[str]:

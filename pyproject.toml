@@ -57,8 +57,14 @@ dev = [
     "mypy>=1.10,<2.0",
 ]
 
+[tool.setuptools]
+include-package-data = true
+
 [tool.setuptools.packages.find]
 where = ["src"]
+
+[tool.setuptools.package-data]
+"markstruct.api" = ["static/*"]
 
 [tool.pytest.ini_options]
 testpaths = ["tests"]
