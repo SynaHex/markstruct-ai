@@ -525,7 +525,7 @@
         badge.innerHTML = '<i data-lucide="sparkles" style="width:12px;height:12px;"></i> AI Enhanced (opt-in)';
         badge.style.color = "var(--warning)";
       } else {
-        badge.innerHTML = '<i data-lucide="cpu" style="width:12px;height:12px;"></i> Local processing';
+        badge.innerHTML = '<i data-lucide="shield-check" style="width:12px;height:12px;"></i> Private · No external AI';
         badge.style.color = "var(--accent-secondary)";
       }
       safeIcons();
