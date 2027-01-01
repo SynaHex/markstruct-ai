@@ -6,6 +6,7 @@
 
 **Local-first, plugin-based engine that converts any format into clean, validated Markdown with safe YAML front matter.**
 
+[![Live Demo](https://img.shields.io/badge/Live%20Demo-markstruct--ai.onrender.com-22c55e?logo=render&logoColor=white)](https://markstruct-ai.onrender.com)
 [![Python 3.12+](https://img.shields.io/badge/Python-3.12%2B-3776AB?logo=python&logoColor=white)](https://www.python.org/)
 [![FastAPI](https://img.shields.io/badge/FastAPI-009688?logo=fastapi&logoColor=white)](https://fastapi.tiangolo.com/)
 [![Tests](https://img.shields.io/badge/tests-28%20passing-22c55e)](#-verification--testing)
